@@ -23,7 +23,7 @@ exports.ConvertToBase64 = async function (options) {
     // Generate PDF content as a buffer
     const pdfData = await page.pdf({
         printBackground: true,
-        landscape: options.orientation === 'L'? true : false,
+        landscape: options.orientation === 'L' ? true : false,
         format: options.paperSize,
         margin: {
           top: '0.2in',
