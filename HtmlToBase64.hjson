@@ -69,7 +69,8 @@
                 group: 'Footer',
                 variables: [
                     { name: 'footerHTML', optionName: 'footerHTML', title: 'HTML', type: 'textarea', required: false, defaultValue: '', serverDataBindings: true,help:'Bottom margin is required for footer to appear correctly.'},
-                    { name: 'footerMargin', optionName: 'footerMargin', title: 'Margin', type: 'text', defaultValue: 9, help: 'Distance from bottom. Default 0mm.', serverDataBindings: true }
+                    { name: 'footerMargin', optionName: 'footerMargin', title: 'Margin', type: 'text', defaultValue: 9, help: 'Distance from bottom. Default 0mm.', serverDataBindings: true },
+                    { name: 'showPageNo', optionName: 'showPageNo', title: 'Show Page number', type: 'text', defaultValue: false, help: 'Display page numbers in footer.', serverDataBindings: true }
                 ]
             }
         ]

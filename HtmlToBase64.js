@@ -21,17 +21,29 @@ exports.ConvertToBase64 = async function (options) {
     await page.screenshot();
 
     // Generate PDF content as a buffer
-    const pdfBuffer = await page.pdf({
+    const pdfData = await page.pdf({
         printBackground: true,
-        format: 'A4'
+        landscape: options.orientation === 'L' ? true : false,
+        format: options.paperSize,
+        margin: {
+          top: '0.2in',
+          bottom: '0.4in',
+          left: '0.2in',
+          right: '0.2in'
+        },
+        displayHeaderFooter: options.showPageNo||false,
+        footerTemplate: `<div style="font-size:10px; text-align:right; width:90%; margin-top:20px;">
+        Pg. No. <span class="pageNumber"></span>/<span class="totalPages"></span>
+        </div>`
     });
 
     await browser.close();
 
+    const pdfArray = Object.values(pdfData);
+    let pdfBuffer = Buffer.from(pdfArray);
+
     // Convert the PDF buffer to a base64 encoded string
     const pdfBase64 = pdfBuffer.toString('base64');
 
-    let response;
-    response = pdfBase64;
-    return response;
+    return pdfBase64;
 }
